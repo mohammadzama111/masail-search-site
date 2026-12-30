@@ -3,7 +3,7 @@
   'use strict';
 
   var BASE = 'https://www.sistani.org';
-  var V = '5';
+  var V = '6';
   var state = {
     sections: [],
     curated: [],
@@ -217,7 +217,11 @@
         }
       }
       var score = hit * 1.0 + rare * 0.35;
-      var need = qw.length >= 2 ? 2 : 1;
+      var rareHit = false;
+      for (var j2 = 0; j2 < qw.length; j2++) {
+        if (cw.indexOf(qw[j2]) !== -1 && state.df && state.df[qw[j2]] && idf(qw[j2]) > 4.2) rareHit = true;
+      }
+      var need = (qw.length >= 2 && !rareHit) ? 2 : 1;
       if (hit >= need && score > bestScore) { bestScore = score; best = entry; }
     }
     return bestScore >= 1.9 ? best : null;
