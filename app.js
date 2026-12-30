@@ -3,7 +3,7 @@
   'use strict';
 
   var BASE = 'https://www.sistani.org';
-  var V = '4';
+  var V = '5';
   var state = {
     sections: [],
     curated: [],
@@ -332,6 +332,9 @@
         }
       }
       var cur = matchCurated(q);
+      if (cur) {
+        hits = hits.filter(function (h) { return state.sections[secOf(h[0])].id === cur[2]; });
+      }
 
       var plan = [];   /* [{n, secId, label}] */
       var seen = {};
