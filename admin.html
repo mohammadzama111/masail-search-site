@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gupt Sawal — Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3d34">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f3d34'/></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+  .adminbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin:16px 0}
+  .adminbox input[type=password]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
+  .adminbox button{font:inherit;font-weight:650;padding:10px 16px;border:0;border-radius:10px;background:var(--green);color:#fff;margin-top:10px;cursor:pointer}
+  .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;margin:0 0 12px}
+  .qitem .txt{font-size:15px;margin:0 0 6px}
+  .qitem .meta{font-size:12px;color:var(--ink-soft);margin:0 0 10px}
+  .qitem .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .qitem input[type=number],.qitem input[type=text]{font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;width:120px}
+  .qitem button{font:inherit;font-size:13.5px;font-weight:650;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:#fcfcfa;cursor:pointer}
+  .qitem button.ok{background:#14503f;color:#fff;border-color:#14503f}
+  .qitem button.no{color:#8a3b2e}
+  .tabs{display:flex;gap:8px;margin:12px 0}
+  .tabs button{font:inherit;font-size:13.5px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .status{font-size:13px;color:var(--ink-soft);margin:8px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">م</span>
+      <div><h1>Gupt Sawal — Admin</h1><p class="tag">Sirf admin ke liye</p></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="adminbox" id="loginBox">
+    <p style="margin:0 0 10px;font-size:14px;color:var(--ink-soft)">Password daalein. Password sirf aapke paas hai (vault me).</p>
+    <input id="pass" type="password" placeholder="Admin password" autocomplete="current-password">
+    <button id="login">Kholein</button>
+  </div>
+
+  <div id="panel" hidden>
+    <div class="tabs">
+      <button data-status="pending" class="on">Pending</button>
+      <button data-status="approved">Approved</button>
+      <button data-status="rejected">Rejected</button>
+      <button id="lock" style="margin-left:auto">Lock</button>
+    </div>
+    <p class="status" id="status"></p>
+    <div id="list"></div>
+  </div>
+
+  <p style="margin:18px 0;font-size:13px"><a href="sawal.html" style="color:var(--green-2)">← Gupt Sawal page</a></p>
+</main>
+
+<script src="api.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
