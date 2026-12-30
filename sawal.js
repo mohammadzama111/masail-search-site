@@ -28,7 +28,7 @@
     var box = document.getElementById('feedList');
     box.textContent = '';
     if (!items || !items.length) {
-      box.appendChild(el('p', 'hint', 'Abhi koi approved sawal nahi hai. Pehla sawal aap bhej dein.'));
+      box.appendChild(el('p', 'hint', 'Abhi koi sawal approve nahi hua — pehla sawal aap bhej sakte hain.'));
       return;
     }
     loadUrls().then(function (map) {

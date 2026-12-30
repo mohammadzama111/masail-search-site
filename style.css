@@ -114,3 +114,12 @@ details[open] summary::before{content:"▾ "}
 
 .sawallink{margin:16px 0 0;font-size:14px}
 .sawallink a{color:var(--green-2);font-weight:600;text-decoration:none}
+
+.misal{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.misal h3{margin:0 0 4px;font-size:15.5px;color:var(--green)}
+.misal .hint{margin:0 0 10px;font-size:13px;color:var(--ink-soft)}
+.misallist{list-style:none;margin:0;padding:0}
+.misallist li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.misallist li:first-child{border-top:0;padding-top:0}
+.misallist .mq{display:block;font-weight:600;margin-bottom:3px}
+.misallist a{font-size:13.5px}
