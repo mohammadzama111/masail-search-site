@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masail Search — Sistani ki Islamic Laws se seedha jawab</title>
+<meta name="description" content="Apna masla likhein aur Ayatullah Sistani ki Islamic Laws se ruling number ke saath jawab payein. Har jawab ke saath asal source ka link aur us topic ki Ahkam Seekho video.">
+<meta name="theme-color" content="#0f3d34">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f3d34'/><text y='68' x='50' text-anchor='middle' font-size='52' fill='%23e9d8a6' font-family='serif'>م</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">م</span>
+      <div>
+        <h1>Masail Search</h1>
+        <p class="tag">Sistani ki Islamic Laws se seedha jawab</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="searchbox">
+    <label for="q" class="sr">Apna sawal likhein</label>
+    <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="Apna masla likhein — jaise: haiz me namaz, wuzu toot jaye, roza qaza">
+    <button id="clear" class="clear" aria-label="Saaf karein" hidden>×</button>
+  </section>
+
+  <div id="chips" class="chips"></div>
+
+  <section id="status" class="status" hidden></section>
+
+  <section id="results" class="results"></section>
+
+  <section id="empty" class="empty" hidden>
+    <h2>Is masle ka jawab abhi nahi hai</h2>
+    <p>Is lafz par koi ruling nahi mili. Aap in topics me se koi chunein, ya sawal doosre lafzon me likhein.</p>
+    <div id="emptyChips" class="chips"></div>
+  </section>
+
+  <section class="note">
+    <h3>Source</h3>
+    <p>Tamam jawab Ayatullah Sistani ki <em>Islamic Laws</em> (sistani.org, book 48) ke asal text se, ruling number ke saath. Urdu text usi kitab ke Urdu tarjume se. Koi jawab khud nahi likha gaya — jo ruling nahi mili, uska jawab site par nahi dikhaya jata.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Masail Search · <a href="https://www.sistani.org/english/book/48/" target="_blank" rel="noopener">sistani.org</a> · <a href="https://www.youtube.com/@ahkamseekho" target="_blank" rel="noopener">Ahkam Seekho</a></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
