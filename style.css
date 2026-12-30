@@ -44,6 +44,7 @@ a{color:var(--green-2)}
 }
 #q:focus{border-color:var(--green-2);box-shadow:0 0 0 3px rgba(23,89,76,.12)}
 #q::placeholder{color:#9aa39f}
+#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .clear{
   position:absolute;right:8px;top:50%;transform:translateY(-50%);
   width:30px;height:30px;border:0;border-radius:50%;
