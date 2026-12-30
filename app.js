@@ -3,7 +3,7 @@
   'use strict';
 
   var BASE = 'https://www.sistani.org';
-  var V = '3';
+  var V = '4';
   var state = {
     sections: [],
     curated: [],
@@ -111,6 +111,11 @@
       throw e;
     });
     return state.indexPromise;
+  }
+
+  function secOf(n) {
+    for (var i = 0; i < state.index.length; i++) if (state.index[i][0] === n) return state.index[i][1];
+    return 0;
   }
 
   function sectionById(id) {
@@ -318,6 +323,14 @@
       var groups = queryGroups(q);
       var qsecs = matchedSections(q);
       var hits = groups.length ? scoreIndex(groups, qsecs) : [];
+      if (hits.length) {
+        var top = hits[0][1];
+        hits = hits.filter(function (h) { return h[1] >= top * 0.55 && h[1] >= 6.0; });
+        if (qsecs.length) {
+          var inSec = hits.filter(function (h) { return qsecs.indexOf(state.sections[secOf(h[0])].id) !== -1; });
+          if (inSec.length) hits = inSec;
+        }
+      }
       var cur = matchCurated(q);
 
       var plan = [];   /* [{n, secId, label}] */
