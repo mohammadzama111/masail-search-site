@@ -3,6 +3,7 @@
   'use strict';
 
   var BASE = 'https://www.sistani.org';
+  var V = '3';
   var state = {
     sections: [],
     curated: [],
@@ -73,7 +74,7 @@
   }
 
   function fetchJson(url) {
-    return fetch(url, { cache: 'force-cache' }).then(function (r) {
+    return fetch(url + '?v=' + V, { cache: 'force-cache' }).then(function (r) {
       if (!r.ok) throw new Error(url + ' ' + r.status);
       return r.json();
     });
